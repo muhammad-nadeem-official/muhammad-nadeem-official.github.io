@@ -60,7 +60,10 @@
   /* tiny twinkling stars across the top of the home page */
   const starBox = $('stars');
   if (starBox && !reduce) {
-    starBox.innerHTML = Array.from({ length: 46 }, (_, i) => `<i class="s${i % 5}${i % 6 === 0 ? ' x' : ''}" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--s:${(Math.random() * 2.5 + 1.5).toFixed(1)}px;--d:${(Math.random() * 3 + 2.5).toFixed(1)}s;--dl:${(-Math.random() * 5).toFixed(1)}s"></i>`).join('');
+    const R = (lo, hi) => (Math.random() * (hi - lo) + lo).toFixed(1);
+    const dots = Array.from({ length: 55 }, () => `<i class="dot" style="left:${R(0, 100)}%;top:${R(0, 100)}%;--s:${R(1.2, 3)}px;--d:${R(2.5, 5.5)}s;--dl:-${R(0, 5)}s"></i>`);
+    const spks = Array.from({ length: 16 }, () => `<i class="spk" style="left:${R(2, 98)}%;top:${R(3, 95)}%;--z:${R(26, 62)}px;--d:${R(2.8, 5)}s;--dl:-${R(0, 5)}s"></i>`);
+    starBox.innerHTML = dots.join('') + spks.join('');
   }
   $('riChips').innerHTML = CV.interests.map((x, i) => `
     <span class="richip ${x.color}" style="animation-delay:${0.4 + i * 0.12}s">${bub(x.icon, x.color)}${esc(x.text)}</span>`).join('');
@@ -445,18 +448,11 @@
     [...word].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.animationDelay = (0.07 * i) + 's'; nm.appendChild(s); });
   }
 
-  const about = $('aboutText'), skip = $('skipType');
-  if (about) {
-    const full = about.textContent.trim(); about.setAttribute('aria-label', full);
-    if (reduce) skip.remove();
-    else {
-      let k = 0, tm;
-      about.innerHTML = '<span id="typed"></span><span class="caret"></span>';
-      const typed = $('typed');
-      const step = () => { k += 2; typed.textContent = full.slice(0, k); if (k < full.length) tm = setTimeout(step, 14); else skip.remove(); };
-      setTimeout(step, 900);
-      skip.addEventListener('click', () => { clearTimeout(tm); typed.textContent = full; skip.remove(); });
-    }
+  /* About me: bullets appear one after another */
+  const abl = $('aboutList');
+  if (abl) {
+    if (reduce) abl.classList.remove('anim');
+    else setTimeout(() => abl.classList.add('play'), 900);
   }
 
   /* Slideshow: random order, random entrance, photo moves inside the fixed frame */
