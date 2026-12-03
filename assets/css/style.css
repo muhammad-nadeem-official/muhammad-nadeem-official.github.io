@@ -675,3 +675,14 @@ footer .wrap{gap:8px}
 :root[data-theme="dark"] .fline{background:linear-gradient(90deg,#b8891d,#f0cd6b,#a78bfa,#60a5fa,#f0cd6b,#b8891d);background-size:200% 100%}
 :root[data-theme="dark"] footer .thanks{background:linear-gradient(90deg,#ffffff,#f0cd6b);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-theme="dark"] .totop{background:linear-gradient(135deg,#f0cd6b,#b8891d);color:#081733}
+
+/* ---------- Full-width layout: content uses the whole screen with comfortable side margins ---------- */
+.wrap,.nav .wrap{max-width:1720px;padding-left:clamp(18px,4vw,72px);padding-right:clamp(18px,4vw,72px)}
+@media(min-width:1500px){
+  .hero-grid{grid-template-columns:minmax(0,1.25fr) 2px minmax(0,.75fr)}
+  .about p{max-width:none}
+  .grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .masonry{columns:5 260px}
+}
+p{max-width:none}
+.phead p{max-width:90ch}
