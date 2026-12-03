@@ -28,19 +28,20 @@ window.CV = {
     ['mail', 'Email', 'nadeem72g@gmail.com']
   ],
   education: [
-    { degree: 'Ph.D. Scholar in Computer Science', years: '2023 – 2027', place: 'University of Science and Technology Beijing (USTB), Beijing, China', color: 'c1', icon: 'cap',
+    { degree: 'Ph.D. Scholar in Computer Science', years: '2023 – 2027', place: 'University of Science and Technology Beijing (USTB), Beijing, China', color: 'c1', icon: 'usergrad',
       lines: [['Research Area', 'LLM Reliability and Safety, Cybersecurity'], ['Specialization', 'Cyberviolence Detection and Detoxification using Agentic AI and Large Language Models']] },
-    { degree: 'M.S. in Computer Science', years: '2019 – 2021', place: 'Abasyn University, Islamabad, Pakistan', color: 'c5', icon: 'cap',
+    { degree: 'M.S. in Computer Science', years: '2019 – 2021', place: 'Abasyn University, Islamabad, Pakistan', color: 'c5', icon: 'reader',
       lines: [['Research Area', 'Cybersecurity'], ['Specialization', 'Cryptographic Approaches for the Detection and Prevention of Replay Attacks']] },
-    { degree: 'B.S. in Computer Science', years: '2014 – 2018', place: 'Preston University, Islamabad, Pakistan', color: 'c2', icon: 'cap',
+    { degree: 'B.S. in Computer Science', years: '2014 – 2018', place: 'Preston University, Islamabad, Pakistan', color: 'c2', icon: 'laptop',
       lines: [['Final Year Project', 'College Application Development']] },
-    { degree: 'F.Sc. Pre-Medical (Intermediate)', years: '2012 – 2014', place: 'Mukhtar College of Commerce, Bhara Kahu, Islamabad, Pakistan (FBISE)', color: 'c4', icon: 'school', lines: [] },
+    { degree: 'F.Sc. Pre-Medical (Intermediate)', years: '2012 – 2014', place: 'Mukhtar College of Commerce, Bhara Kahu, Islamabad, Pakistan (FBISE)', color: 'c4', icon: 'stetho', lines: [] },
     { degree: 'Matriculation, Science', years: '2009 – 2011', place: 'F.G. Late Begum Saleem Kiyani Higher Secondary School, Bhara Kahu, Islamabad, Pakistan (FBISE)', color: 'c3', icon: 'school', lines: [] }
   ],
   courses: [
     { title: 'English Scientific Paper Writing and Academic Reports (MOOC)', place: 'Tsinghua University', when: 'Fall 2023', note: 'Score: 92.6/100 · Grade A+' },
     { title: 'Postgraduate Diploma in Cyber Security (3 months)', place: 'Oxford Home Study Centre, United Kingdom', when: '', note: '' }
   ],
+  certIcons: ['network', 'usersecret', 'lightbulb', 'server', 'landmark', 'bug', 'brain', 'book2', 'cloud', 'db', 'star'],
   certifications: [
     ['Cisco Networking Academy (including partner academies)', ['ENSA v7.0', 'SRWE v7.0', 'Networking Essentials', 'Introduction to Cybersecurity', 'Cyber Operations Associate', 'CCNA Security', 'Network Security', 'Cloud Security', 'Linux Essentials', 'Programming Essentials in C and C++', 'IoT Fundamentals', 'PCAP: Certified Associate in Python Programming']],
     ['EC-Council / CodeRed', ['Network Defense Essentials', 'Digital Forensics Essentials', 'Cyber Security for Business', 'Introduction to Dark Web, Anonymity and Cryptocurrency', 'Practical Introduction to Cloud Computing']],
@@ -67,8 +68,8 @@ window.CV = {
 
   /* ---------- Research ---------- */
   researchExperience: [
-    { role: 'Researcher, Doctoral Lab Member', when: 'September 2023 – Present', place: 'Cybersecurity Research Lab of Prof. Chen Hongsong, University of Science and Technology Beijing (USTB), China', now: true },
-    { role: 'Research Associate', when: 'September 2019 – July 2023', place: 'Dr. Ali Arshad Lab, Islamabad, Pakistan' }
+    { role: 'Researcher, Doctoral Lab Member', when: 'September 2023 – Present', place: 'Cybersecurity Research Lab of Prof. Chen Hongsong, University of Science and Technology Beijing (USTB), China', now: true, icon: 'microscope' },
+    { role: 'Research Associate', when: 'September 2019 – July 2023', place: 'Dr. Ali Arshad Lab, Islamabad, Pakistan', icon: 'flask' }
   ],
   projects: [
     { title: 'Hidden Failure Modes and Reasoning Loops in Large Language Models: A Prototype for Real-Time Prompt-to-Response Detection and Mitigation',
@@ -77,9 +78,9 @@ window.CV = {
       event: "China International College Students' Innovation Competition — Chinese Track", when: 'September 2026', role: 'Member' }
   ],
   supervision: [
-    { name: 'Areeba Ramzan', batch: 'BSCS-F-21, Alhamd Islamic University', topic: 'Understanding Byzantine Fault Tolerance Models in Consensus Algorithms' },
-    { name: 'Narub Iqbal', batch: 'BSCS-S-19, Alhamd Islamic University', topic: 'Automated Number Plate Recognition (ANPR) System with Illegal Plate Detection and Alert Mechanism' },
-    { name: 'Syeda Wajiha Zahra', batch: 'BSCS-F-19, Abasyn University', topic: 'Two-Way SaaS Cryptographic Algorithms to Prevent Cloud Data from Replay Attacks' }
+    { icon: 'puzzle', name: 'Areeba Ramzan', batch: 'BSCS-F-21, Alhamd Islamic University', topic: 'Understanding Byzantine Fault Tolerance Models in Consensus Algorithms' },
+    { icon: 'eye', name: 'Narub Iqbal', batch: 'BSCS-S-19, Alhamd Islamic University', topic: 'Automated Number Plate Recognition (ANPR) System with Illegal Plate Detection and Alert Mechanism' },
+    { icon: 'lock', name: 'Syeda Wajiha Zahra', batch: 'BSCS-F-19, Abasyn University', topic: 'Two-Way SaaS Cryptographic Algorithms to Prevent Cloud Data from Replay Attacks' }
   ],
 
   /* ---------- Publications ----------
@@ -144,16 +145,16 @@ window.CV = {
 
   /* ---------- Experience ---------- */
   teaching: [
-    { role: 'Teaching Assistant, Trusted Computing', when: 'Fall 2026 – Present', place: 'University of Science and Technology Beijing (USTB), China', note: 'Delivers lectures on Trusted Computing and the use of LLMs for system security.', now: true },
-    { role: 'Computer Science Lecturer', when: 'September 2022 – July 2023', place: 'Alhamd Islamic University, Islamabad, Pakistan' },
-    { role: 'Visiting Computer Science Lecturer', when: 'January 2021 – May 2022', place: 'American Grammar School and College, Islamabad, Pakistan' },
-    { role: 'Visiting Computer Science Lecturer', when: 'December 2020 – April 2022', place: 'NIMS Education System, Islamabad, Pakistan' },
-    { role: 'Senior Computer Science Lecturer', when: 'April 2017 – December 2020', place: 'Islamabad Career College, Bhara Kahu, Islamabad, Pakistan' },
-    { role: 'Sub-Examiner, Computer Science', when: 'Session 2018 – 2019', place: 'Federal Board of Intermediate and Secondary Education (FBISE), Islamabad, Pakistan' }
+    { icon: 'pchalk', role: 'Teaching Assistant, Trusted Computing', when: 'Fall 2026 – Present', place: 'University of Science and Technology Beijing (USTB), China', note: 'Delivers lectures on Trusted Computing and the use of LLMs for system security.', now: true },
+    { icon: 'landmark', role: 'Computer Science Lecturer', when: 'September 2022 – July 2023', place: 'Alhamd Islamic University, Islamabad, Pakistan' },
+    { icon: 'usersrect', role: 'Visiting Computer Science Lecturer', when: 'January 2021 – May 2022', place: 'American Grammar School and College, Islamabad, Pakistan' },
+    { icon: 'chalk', role: 'Visiting Computer Science Lecturer', when: 'December 2020 – April 2022', place: 'NIMS Education System, Islamabad, Pakistan' },
+    { icon: 'building2', role: 'Senior Computer Science Lecturer', when: 'April 2017 – December 2020', place: 'Islamabad Career College, Bhara Kahu, Islamabad, Pakistan' },
+    { icon: 'clipcheck', role: 'Sub-Examiner, Computer Science', when: 'Session 2018 – 2019', place: 'Federal Board of Intermediate and Secondary Education (FBISE), Islamabad, Pakistan' }
   ],
   internships: [
-    { role: 'Cyber Security Virtual Experience Program', when: 'September 2022', place: 'Clifford Chance (via Forage)' },
-    { role: 'Networking Intern (Routing and Switching)', when: 'January – June 2016', place: 'Pakistan Institute of Development Economics (PIDE), Quaid-i-Azam University Campus, Islamabad, Pakistan' }
+    { icon: 'usersecret', role: 'Cyber Security Virtual Experience Program', when: 'September 2022', place: 'Clifford Chance (via Forage)' },
+    { icon: 'network', role: 'Networking Intern (Routing and Switching)', when: 'January – June 2016', place: 'Pakistan Institute of Development Economics (PIDE), Quaid-i-Azam University Campus, Islamabad, Pakistan' }
   ],
   editorial: ["i-manager's International Journal of Web Technology (IJWT)", 'International Journal of Cyberspace Security (CYPEDIA)', 'Journal of Engineering and Applied Science (OAS)'],
   reviewerJournals: [
@@ -169,27 +170,27 @@ window.CV = {
     'International Conference on Intelligent Systems and Security (2025)'
   ],
   memberships: [
-    { icon: 'id', title: 'Graduate Student Member', org: 'Institute of Electrical and Electronics Engineers (IEEE)' },
-    { icon: 'users', title: 'Academic Member', org: 'International Student Association (ISA), since October 2026' },
-    { icon: 'id', title: 'Member', org: 'Institute for Engineering Research and Publication (IFERP), ID: STU-77174778' },
+    { icon: 'idcard', title: 'Graduate Student Member', org: 'Institute of Electrical and Electronics Engineers (IEEE)' },
+    { icon: 'globe', title: 'Academic Member', org: 'International Student Association (ISA), since October 2026' },
+    { icon: 'certi', title: 'Member', org: 'Institute for Engineering Research and Publication (IFERP), ID: STU-77174778' },
     { icon: 'check', title: 'Program Team Member', org: 'Quality Enhancement Cell (QEC), Alhamd Islamic University — oversaw Self-Assessment Reports (SARs)' },
-    { icon: 'star', title: 'Focal Person', org: 'National Grassroots ICT Research Initiative (NGIRI), Ignite — Alhamd Islamic University' }
+    { icon: 'seedling', title: 'Focal Person', org: 'National Grassroots ICT Research Initiative (NGIRI), Ignite — Alhamd Islamic University' }
   ],
 
   /* ---------- Honors and awards ---------- */
   awards: [
-    { title: 'Outstanding Academic Research Achievement College Award', org: 'USTB', when: 'Nov 2026', tier: 'gold' },
-    { title: 'Best Research Award (Third Prize)', org: 'IAS Fourth International Conference, USTB', when: 'Oct 2026', tier: 'bronze' },
-    { title: 'Project Exhibition', org: 'International Student Science & Technology Innovation Achievement Exhibition, USTB', when: 'Oct 2026', tier: 'blue' },
-    { title: 'Best Research Award (First Prize)', org: 'IAS Third International Conference, USTB', when: 'December 2025', tier: 'gold' },
-    { title: 'Research Award (Second Prize), Outstanding International Students', org: 'USTB', when: '2024 – 2025', tier: 'silver' },
-    { title: 'Chinese Government Scholarship (CSC)', org: 'Full Ph.D. funding, USTB', when: '2023 – 2027', tier: 'gold' },
-    { title: 'University Scholarship', org: 'B.S. Computer Science, Preston University', when: '2014 – 2018', tier: 'blue' }
+    { icon: 'crown', title: 'Outstanding Academic Research Achievement College Award', org: 'USTB', when: 'Nov 2026', tier: 'gold' },
+    { icon: 'award2', title: 'Best Research Award (Third Prize)', org: 'IAS Fourth International Conference, USTB', when: 'Oct 2026', tier: 'bronze' },
+    { icon: 'gears', title: 'Project Exhibition', org: 'International Student Science & Technology Innovation Achievement Exhibition, USTB', when: 'Oct 2026', tier: 'blue' },
+    { icon: 'trophy', title: 'Best Research Award (First Prize)', org: 'IAS Third International Conference, USTB', when: 'December 2025', tier: 'gold' },
+    { icon: 'medal', title: 'Research Award (Second Prize), Outstanding International Students', org: 'USTB', when: '2024 – 2025', tier: 'silver' },
+    { icon: 'cap', title: 'Chinese Government Scholarship (CSC)', org: 'Full Ph.D. funding, USTB', when: '2023 – 2027', tier: 'gold' },
+    { icon: 'certificate', title: 'University Scholarship', org: 'B.S. Computer Science, Preston University', when: '2014 – 2018', tier: 'blue' }
   ],
   talks: [
-    { title: 'Building Intelligence with Generative AI: A Practical Implementation of Large Language Models', role: 'Keynote Speaker', place: 'USTB, Beijing', when: 'Nov 7, 2026' },
-    { title: 'Database Boot Camp: A 2-Day Workshop for Beginners and Beyond', role: 'Keynote Speaker and Workshop Organizer', place: 'Alhamd Islamic University', when: 'Nov 12, 2023' },
-    { title: 'Research Strategies and Techniques to Build a Successful Career', role: 'Keynote Speaker and Seminar Organizer', place: 'Alhamd Islamic University', when: 'May 25, 2023' }
+    { icon: 'robot', title: 'Building Intelligence with Generative AI: A Practical Implementation of Large Language Models', role: 'Keynote Speaker', place: 'USTB, Beijing', when: 'Nov 7, 2026' },
+    { icon: 'db', title: 'Database Boot Camp: A 2-Day Workshop for Beginners and Beyond', role: 'Keynote Speaker and Workshop Organizer', place: 'Alhamd Islamic University', when: 'Nov 12, 2023' },
+    { icon: 'compass', title: 'Research Strategies and Techniques to Build a Successful Career', role: 'Keynote Speaker and Seminar Organizer', place: 'Alhamd Islamic University', when: 'May 25, 2023' }
   ],
 
   /* ---------- Contact ---------- */
@@ -203,7 +204,7 @@ window.CV = {
     { name: 'LinkedIn', sub: 'mnadeem786', icon: 'linkedin', color: '#4c9be8', url: 'https://www.linkedin.com/in/mnadeem786/' },
     { name: 'Scopus', sub: '57613218600', icon: 'scopus', color: '#ff8a3d', url: 'https://www.scopus.com/authid/detail.uri?authorId=57613218600' },
     { name: 'Google Scholar', sub: 'Citations', icon: 'scholar', color: '#7fb1ff', url: 'https://scholar.google.com/citations?user=x2XbQ1EAAAAJ&hl=en' },
-    { name: 'GitHub', sub: 'muhammad-nadeem-official', icon: 'github', color: '#ffffff', url: 'https://github.com/muhammad-nadeem-official' },
+    { name: 'GitHub', sub: 'muhammad-nadeem-official', icon: 'github', color: '#6e5494', url: 'https://github.com/muhammad-nadeem-official' },
     { name: 'ResearchGate', sub: 'Muhammad-Nadeem-68', icon: 'researchgate', color: '#40e0c0', url: 'https://www.researchgate.net/profile/Muhammad-Nadeem-68' }
   ]
 };

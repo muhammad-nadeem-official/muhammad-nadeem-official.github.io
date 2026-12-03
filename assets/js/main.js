@@ -35,7 +35,7 @@
     burger.setAttribute('aria-expanded', o); burger.innerHTML = icon(o ? 'x' : 'bars');
   });
   menu.querySelectorAll('.top .dd').forEach((dd) => dd.addEventListener('click', (e) => {
-    if (window.innerWidth > 1280) return;
+    if (window.innerWidth > 1400) return;
     e.preventDefault(); e.stopPropagation();
     dd.closest('li').classList.toggle('subopen');
   }));
@@ -44,7 +44,7 @@
      PAGE BUILDERS
      ========================================================= */
   const pageHead = (ic, title, text, jumps) => `
-    <div class="phead"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="phead"><div class="deco" aria-hidden="true"><svg class="wave wtr" viewBox="0 0 600 420"><path d="M600 0H150c30 80 110 110 210 100s170 50 180 140 20 140 60 180z" fill="var(--w1)"/><path d="M600 0H300c20 60 90 85 170 75s120 70 130 170z" fill="var(--w2)"/><path d="M600 0H440c10 40 60 60 110 55s50 50 50 95z" fill="var(--w3)"/></svg><svg class="spark" style="right:38%;top:18%"><use href="#i-spark"/></svg><svg class="spark sm wh" style="right:12%;bottom:18%;animation-delay:-1.4s"><use href="#i-spark"/></svg><svg class="spark sm" style="left:2%;bottom:14%;animation-delay:-.7s"><use href="#i-spark"/></svg></div>
       <div class="wrap"><span class="bigicon">${icon(ic)}</span>
         <div><h1>${title}</h1><p>${text}</p>
           ${jumps ? `<div class="jump">${jumps.map(([id, ic2, l]) => `<button type="button" data-jump="${id}">${icon(ic2)}${l}</button>`).join('')}</div>` : ''}
@@ -57,6 +57,11 @@
   /* ---------- Home: profile buttons, interests, selected papers, highlights ---------- */
   $('profiles').innerHTML = CV.profiles.map((p, i) => `
     <a class="pbtn" style="--pc:${p.color};animation-delay:${0.25 + i * 0.1}s" href="${esc(p.url)}" target="_blank" rel="noopener">${icon(p.icon)}<span>${esc(p.name)}<small>${esc(p.sub)}</small></span></a>`).join('');
+  /* tiny twinkling stars across the top of the home page */
+  const starBox = $('stars');
+  if (starBox && !reduce) {
+    starBox.innerHTML = Array.from({ length: 46 }, (_, i) => `<i class="s${i % 5}${i % 6 === 0 ? ' x' : ''}" style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 100).toFixed(1)}%;--s:${(Math.random() * 2.5 + 1.5).toFixed(1)}px;--d:${(Math.random() * 3 + 2.5).toFixed(1)}s;--dl:${(-Math.random() * 5).toFixed(1)}s"></i>`).join('');
+  }
   $('riChips').innerHTML = CV.interests.map((x, i) => `
     <span class="richip ${x.color}" style="animation-delay:${0.4 + i * 0.12}s">${bub(x.icon, x.color)}${esc(x.text)}</span>`).join('');
 
@@ -94,9 +99,9 @@
   $('selPubs').innerHTML = ALLPUBS.filter((p) => p.sel).map((p, i) => pubCard(p, i + 1, { badge: `<span class="badge solid">${icon('star')}Selected</span>` })).join('');
 
   const HL = [
-    ...CV.awards.slice(0, 5).map((a) => [a.when, 'trophy', a.title, a.org]),
-    ...CV.talks.map((t) => [t.when, 'mic', `${t.role}: ${t.title}`, t.place]),
-    ...CV.awards.slice(5).map((a) => [a.when, 'cap', a.title, a.org])
+    ...CV.awards.slice(0, 5).map((a) => [a.when, a.icon || 'trophy', a.title, a.org]),
+    ...CV.talks.map((t) => [t.when, t.icon || 'mic', `${t.role}: ${t.title}`, t.place]),
+    ...CV.awards.slice(5).map((a) => [a.when, a.icon || 'cap', a.title, a.org])
   ];
   const order = [0, 5, 1, 2, 3, 4, 6, 7, 8, 9];   // keeps the list newest first
   const hlItems = order.map((i) => HL[i]).filter(Boolean);
@@ -125,12 +130,12 @@
         </div></li>`)) +
     section('courses', 'scroll', 'c4', 'Advanced courses', `<div class="grid2 stagger">${CV.courses.map((c, i) => `
       <div class="card accent tilt ${['c4', 'c2'][i % 2]}">${bub(i ? 'certificate' : 'feather', ['c4', 'c2'][i % 2])}
-        <h3 style="font:800 17px/1.4 Manrope;margin:14px 0 4px">${esc(c.title)}</h3><div class="meta">${esc(c.place)}${c.when ? ' · ' + esc(c.when) : ''}</div>
+        <h3 style="font:700 17px/1.4 Plus Jakarta Sans;margin:14px 0 4px">${esc(c.title)}</h3><div class="meta">${esc(c.place)}${c.when ? ' · ' + esc(c.when) : ''}</div>
         ${c.note ? `<span class="badge" style="margin-top:10px">${icon('star')}${esc(c.note)}</span>` : ''}</div>`).join('')}</div>`) +
     section('certs', 'certificate', 'c5', 'Certifications and training', `
       <p class="meta reveal" style="margin:-8px 0 16px">${CV.certifications.reduce((n, c) => n + c[1].length, 0)} certificates from ${CV.certifications.length} providers · credential IDs available on request. Click a provider to open its list.</p>
       <div class="stagger">${CV.certifications.map(([p, l], i) => `
-        <div class="acc ${COLORS[i % 6]}"><button type="button" aria-expanded="false">${bub('certificate', COLORS[i % 6])}${esc(p)}<span class="count">${l.length} ${l.length > 1 ? 'items' : 'item'}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
+        <div class="acc ${COLORS[i % 6]}"><button type="button" aria-expanded="false">${bub(CV.certIcons[i] || 'certificate', COLORS[i % 6])}${esc(p)}<span class="count">${l.length} ${l.length > 1 ? 'items' : 'item'}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
           <div class="body"><div><ul class="chips">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}</div>`,
       `<button class="link" type="button" data-accall>${icon('layers')}Open all</button>`) +
     section('skills', 'laptop', 'c2', 'Technical skills', `<div class="grid3 stagger">${CV.skills.map((s) => `
@@ -142,18 +147,18 @@
       [['interests', 'lightbulb', 'Interests'], ['rexp', 'building', 'Experience'], ['projects', 'rocket', 'Projects'], ['supervision', 'people', 'Supervision']]) +
     section('interests', 'lightbulb', 'c1', 'Research interests', `<div class="grid3 stagger">${CV.interests.map((x, i) => `
       <div class="card accent tilt ${x.color}"><div style="display:flex;align-items:center;justify-content:space-between">${bub(x.icon, x.color)}<span style="font:700 34px 'Playfair Display';color:var(--k);opacity:.35">0${i + 1}</span></div>
-        <h3 style="font:800 17px/1.45 Manrope;margin-top:14px">${esc(x.text)}</h3></div>`).join('')}</div>`) +
+        <h3 style="font:700 17px/1.45 Plus Jakarta Sans;margin-top:14px">${esc(x.text)}</h3></div>`).join('')}</div>`) +
     section('rexp', 'building', 'c5', 'Research experience', timeline(CV.researchExperience, (r, i) => `
-      <li class="${['c1', 'c5'][i % 2]}">${bub('flask', ['c1', 'c5'][i % 2])}
+      <li class="${['c1', 'c5'][i % 2]}">${bub(r.icon || 'flask', ['c1', 'c5'][i % 2])}
         <div class="card tilt ${['c1', 'c5'][i % 2]}"><span class="when">${icon('calendar')}${esc(r.when)}</span>${r.now ? '<span class="now">Current</span>' : ''}
           <h3>${esc(r.role)}</h3><div class="place">${icon('building')} ${esc(r.place)}</div></div></li>`)) +
     section('projects', 'rocket', 'c3', 'Research projects and competitions', `<div class="grid2 stagger">${CV.projects.map((p, i) => `
       <div class="card accent tilt ${['c3', 'c4'][i]}">
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><span class="badge">${icon(i ? 'users' : 'userTie')}${esc(p.role)}</span><span class="badge">${icon('calendar')}${esc(p.when)}</span></div>
-        <h3 style="font:800 17px/1.45 Manrope">${esc(p.title)}</h3><div class="meta" style="margin-top:8px">${icon('trophy')} ${esc(p.event)}</div></div>`).join('')}</div>`) +
+        <h3 style="font:700 17px/1.45 Plus Jakarta Sans">${esc(p.title)}</h3><div class="meta" style="margin-top:8px">${icon('trophy')} ${esc(p.event)}</div></div>`).join('')}</div>`) +
     section('supervision', 'people', 'c6', 'Research supervision', `<p class="meta reveal" style="margin:-8px 0 16px">Undergraduate thesis projects supervised.</p><div class="grid3 stagger">${CV.supervision.map((s, i) => `
-      <div class="card accent tilt ${['c6', 'c2', 'c5'][i]}">${bub('userTie', ['c6', 'c2', 'c5'][i])}
-        <h3 style="font:800 17px Manrope;margin:12px 0 2px">${esc(s.name)}</h3><div class="meta">${esc(s.batch)}</div>
+      <div class="card accent tilt ${['c6', 'c2', 'c5'][i]}">${bub(s.icon || 'userTie', ['c6', 'c2', 'c5'][i])}
+        <h3 style="font:700 17px Plus Jakarta Sans;margin:12px 0 2px">${esc(s.name)}</h3><div class="meta">${esc(s.batch)}</div>
         <p style="margin:10px 0 0;font-style:italic">“${esc(s.topic)}”</p></div>`).join('')}</div>`);
 
   /* ---------- Publications ---------- */
@@ -215,41 +220,41 @@
     pageHead('briefcase', 'Experience', 'Teaching, internships, editorial and reviewer service, and professional memberships.',
       [['teaching', 'chalk', 'Teaching'], ['internships', 'laptop', 'Internships'], ['service', 'pen', 'Editorial and reviewer'], ['memberships', 'id', 'Memberships']]) +
     section('teaching', 'chalk', 'c1', 'Teaching experience', timeline(CV.teaching, (t, i) => `
-      <li class="${COLORS[i % 6]}">${bub(i === 5 ? 'check' : 'chalk', COLORS[i % 6])}
+      <li class="${COLORS[i % 6]}">${bub(t.icon || 'chalk', COLORS[i % 6])}
         <div class="card tilt ${COLORS[i % 6]}"><span class="when">${icon('calendar')}${esc(t.when)}</span>${t.now ? '<span class="now">Current</span>' : ''}
           <h3>${esc(t.role)}</h3><div class="place">${icon('building')} ${esc(t.place)}</div>${t.note ? `<p style="margin:8px 0 0">${esc(t.note)}</p>` : ''}</div></li>`)) +
     section('internships', 'laptop', 'c2', 'Internships', `<div class="grid2 stagger">${CV.internships.map((t, i) => `
-      <div class="card accent tilt ${['c2', 'c5'][i]}">${bub(i ? 'nodes' : 'shield', ['c2', 'c5'][i])}<h3 style="font:800 17px/1.4 Manrope;margin:12px 0 4px">${esc(t.role)}</h3>
+      <div class="card accent tilt ${['c2', 'c5'][i]}">${bub(t.icon || 'shield', ['c2', 'c5'][i])}<h3 style="font:700 17px/1.4 Plus Jakarta Sans;margin:12px 0 4px">${esc(t.role)}</h3>
         <div class="meta">${esc(t.place)}</div><span class="when" style="margin-top:8px">${icon('calendar')}${esc(t.when)}</span></div>`).join('')}</div>`) +
     section('service', 'pen', 'c4', 'Editorial and reviewer service', `
       <div class="two" style="gap:24px">
         <div class="stagger">
-          <div class="card accent c4" style="margin-bottom:20px"><h3 style="font:800 18px Manrope;display:flex;gap:12px;align-items:center;margin-bottom:12px">${bub('pen', 'c4')}Editorial board member</h3>
+          <div class="card accent c4" style="margin-bottom:20px"><h3 style="font:700 18px Plus Jakarta Sans;display:flex;gap:12px;align-items:center;margin-bottom:12px">${bub('pen', 'c4')}Editorial board member</h3>
             <ul class="chips">${CV.editorial.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
-          <div class="card accent c5"><h3 style="font:800 18px Manrope;display:flex;gap:12px;align-items:center;margin-bottom:16px">${bub('chart', 'c5')}Journals reviewed, by publisher</h3>
+          <div class="card accent c5"><h3 style="font:700 18px Plus Jakarta Sans;display:flex;gap:12px;align-items:center;margin-bottom:16px">${bub('chart', 'c5')}Journals reviewed, by publisher</h3>
             ${CV.reviewerJournals.map(([p, l], i) => `<div class="rbar ${['c5', 'c3', 'c6', 'c4'][i]}"><span>${esc(p)}</span><div class="trk"><div class="fill" data-w="${(l.length / maxR) * 100}"></div></div></div>`).join('')}
             <p class="meta" style="margin:10px 0 0">500+ journal and conference reviews completed.</p></div>
         </div>
         <div>
           <div class="stagger">${CV.reviewerJournals.map(([p, l], i) => `
-            <div class="acc ${['c5', 'c3', 'c6', 'c4'][i]}"><button type="button" aria-expanded="false">${bub('book', ['c5', 'c3', 'c6', 'c4'][i])}Peer reviewer — ${esc(p)}<span class="count">${l.length}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
+            <div class="acc ${['c5', 'c3', 'c6', 'c4'][i]}"><button type="button" aria-expanded="false">${bub(['microchip', 'leaf', 'book2', 'globe'][i], ['c5', 'c3', 'c6', 'c4'][i])}Peer reviewer — ${esc(p)}<span class="count">${l.length}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
               <div class="body"><div><ul class="chips">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('')}
-            <div class="acc c1"><button type="button" aria-expanded="false">${bub('users', 'c1')}Peer reviewer — Conferences<span class="count">${CV.reviewerConferences.length}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
+            <div class="acc c1"><button type="button" aria-expanded="false">${bub('people', 'c1')}Peer reviewer — Conferences<span class="count">${CV.reviewerConferences.length}</span>${icon('down').replace('class="ico"', 'class="ico chev"')}</button>
               <div class="body"><div><ul class="chips">${CV.reviewerConferences.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
           </div>
         </div>
       </div>`) +
     section('memberships', 'id', 'c6', 'Professional memberships and service', `<div class="grid3 stagger">${CV.memberships.map((m, i) => `
-      <div class="card accent tilt ${COLORS[(i + 3) % 6]}">${bub(m.icon, COLORS[(i + 3) % 6])}<h3 style="font:800 17px Manrope;margin:12px 0 4px">${esc(m.title)}</h3><div class="meta">${esc(m.org)}</div></div>`).join('')}</div>`);
+      <div class="card accent tilt ${COLORS[(i + 3) % 6]}">${bub(m.icon, COLORS[(i + 3) % 6])}<h3 style="font:700 17px Plus Jakarta Sans;margin:12px 0 4px">${esc(m.title)}</h3><div class="meta">${esc(m.org)}</div></div>`).join('')}</div>`);
 
   /* ---------- Honor and awards ---------- */
   $('v-awards').innerHTML =
     pageHead('trophy', 'Honor and Awards', 'Research awards, scholarships and invited talks.', [['awardlist', 'medal', 'Awards and honors'], ['talks', 'mic', 'Invited talks']]) +
     section('awardlist', 'medal', 'c1', 'Awards and honors', `<div class="grid3 stagger">${CV.awards.map((a) => `
-      <div class="card tilt award t-${a.tier}"><span class="medal">${icon(/Scholarship/.test(a.title) ? 'cap' : 'trophy')}</span>
+      <div class="card tilt award t-${a.tier}"><span class="medal">${icon(a.icon || 'trophy')}</span>
         <span class="when">${icon('calendar')}${esc(a.when)}</span><h3>${esc(a.title)}</h3><div class="meta">${esc(a.org)}</div></div>`).join('')}</div>`) +
     section('talks', 'mic', 'c4', 'Invited talks and workshops', timeline(CV.talks, (t, i) => `
-      <li class="${['c4', 'c5', 'c2'][i]}">${bub('mic', ['c4', 'c5', 'c2'][i])}
+      <li class="${['c4', 'c5', 'c2'][i]}">${bub(t.icon || 'mic', ['c4', 'c5', 'c2'][i])}
         <div class="card tilt ${['c4', 'c5', 'c2'][i]}"><span class="when">${icon('calendar')}${esc(t.when)}</span>
           <h3>${esc(t.title)}</h3><div class="place">${icon('userTie')} ${esc(t.role)} · ${esc(t.place)}</div></div></li>`));
 
@@ -283,37 +288,56 @@
   /* ---------- Contact ---------- */
   $('v-contact').innerHTML =
     pageHead('send', 'Contact', 'For postdoctoral opportunities, research collaboration or review invitations.', [['reach', 'mail', 'Reach me'], ['profiles2', 'globe', 'Profiles'], ['refs', 'handshake', 'References']]) +
-    section('reach', 'mail', 'c1', 'Reach me', `
+    section('reach', 'mail', 'c1', 'Reach me', `<p class="lets reveal">Let's work<span>together!</span></p>
       <div class="two" style="gap:24px">
         <div class="stagger" style="display:grid;gap:14px">
           <div class="card accent c1 cbig">${bub('mail', 'c1')}<div><small>Email</small><a href="mailto:nadeem72g@gmail.com">nadeem72g@gmail.com</a></div><button class="chip" type="button" data-copy="nadeem72g@gmail.com" style="margin-left:auto">${icon('copy')}Copy</button></div>
           <div class="card accent c2 cbig">${bub('phone', 'c2')}<div><small>Phone (China)</small><span class="v">+86-18810522033</span></div><button class="chip" type="button" data-copy="+86-18810522033" style="margin-left:auto">${icon('copy')}Copy</button></div>
-          <div class="card accent c6 cbig">${bub('phone', 'c6')}<div><small>Phone (Pakistan)</small><span class="v">+92-315-1530778</span></div><button class="chip" type="button" data-copy="+92-315-1530778" style="margin-left:auto">${icon('copy')}Copy</button></div>
+          <div class="card accent c6 cbig">${bub('flag', 'c6')}<div><small>Phone (Pakistan)</small><span class="v">+92-315-1530778</span></div><button class="chip" type="button" data-copy="+92-315-1530778" style="margin-left:auto">${icon('copy')}Copy</button></div>
           <div class="card accent c5 cbig">${bub('pin', 'c5')}<div><small>Address</small><span class="v">University of Science and Technology Beijing, Beijing, China</span></div></div>
         </div>
         <form class="card accent c4 form reveal" id="cform" novalidate>
-          <h3 style="font:800 19px Manrope;display:flex;gap:12px;align-items:center">${bub('send', 'c4')}Send a message</h3>
+          <h3 style="font:700 19px Plus Jakarta Sans;display:flex;gap:12px;align-items:center">${bub('send', 'c4')}Send a message</h3>
           <label>Your name<input id="fn" autocomplete="name" placeholder="Dr. Jane Smith"></label>
           <label>Your email<input id="fe" type="email" autocomplete="email" placeholder="jane.smith@university.edu"></label>
           <label>Message<textarea id="fm" placeholder="I would like to discuss a postdoctoral position…"></textarea></label>
           <div class="err" id="ferr" role="alert"></div>
-          <button class="btn" type="submit">${icon('send')}Open in my email app</button>
-          <p class="meta" style="margin:0">This opens your own email app with the message ready to send to nadeem72g@gmail.com.</p>
+          <input type="text" name="_honey" id="fh" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn" type="submit" id="fsend">${icon('send')}<span>Send message</span></button>
+          <div class="fok" id="fok" role="status"></div>
         </form>
       </div>`) +
     section('profiles2', 'globe', 'c5', 'Academic profiles', `<div class="pgrid stagger">${CV.profiles.map((p) => `
       <a class="plink" style="--pc2:${p.color === '#ffffff' ? 'var(--ink)' : p.color}" href="${esc(p.url)}" target="_blank" rel="noopener">${icon(p.icon)}<span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span></a>`).join('')}</div>`) +
     section('refs', 'handshake', 'c6', 'References', `<div class="grid3 stagger">${CV.references.map((r, i) => `
-      <div class="card accent tilt ${['c6', 'c5', 'c4'][i]}">${bub('userTie', ['c6', 'c5', 'c4'][i])}<h3 style="font:800 17px Manrope;margin:12px 0 2px">${esc(r.name)}</h3><div class="badge" style="margin:6px 0">${esc(r.title)}</div><div class="meta">${esc(r.org)}</div></div>`).join('')}</div>
+      <div class="card accent tilt ${['c6', 'c5', 'c4'][i]}">${bub(['usergrad', 'userTie', 'landmark'][i], ['c6', 'c5', 'c4'][i])}<h3 style="font:700 17px Plus Jakarta Sans;margin:12px 0 2px">${esc(r.name)}</h3><div class="badge" style="margin:6px 0">${esc(r.title)}</div><div class="meta">${esc(r.org)}</div></div>`).join('')}</div>
       <p class="meta reveal" style="margin-top:14px">Contact details of referees are available on request.</p>`);
-  $('cform').addEventListener('submit', (e) => {
+  /* Contact form: delivered to Gmail through FormSubmit (formsubmit.co) */
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/nadeem72g@gmail.com';
+  $('cform').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const n = $('fn').value.trim(), m = $('fe').value.trim(), msg = $('fm').value.trim(), er = $('ferr');
+    const n = $('fn').value.trim(), m = $('fe').value.trim(), msg = $('fm').value.trim(), er = $('ferr'), ok = $('fok'), btn = $('fsend');
+    ok.textContent = ''; ok.className = 'fok';
     if (!n) { er.textContent = 'Enter your name first.'; $('fn').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { er.textContent = 'Enter a valid email address.'; $('fe').focus(); return; }
     if (msg.length < 5) { er.textContent = 'Write a short message.'; $('fm').focus(); return; }
+    if ($('fh').value) return;                       // spam bot filled the hidden field
     er.textContent = '';
-    location.href = `mailto:nadeem72g@gmail.com?subject=${encodeURIComponent('Message from ' + n)}&body=${encodeURIComponent(msg + '\n\n' + n + '\n' + m)}`;
+    btn.disabled = true; btn.classList.add('sending'); btn.querySelector('span').textContent = 'Sending…';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: n, email: m, message: msg, _replyto: m, _subject: `New message from your website — ${n}`, _template: 'table', _captcha: 'false' })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Send failed');
+      ok.textContent = 'Thank you! Your message has been sent.'; ok.className = 'fok good';
+      $('cform').reset();
+    } catch (err) {
+      ok.textContent = 'Sorry, the message could not be sent. Please email nadeem72g@gmail.com directly.'; ok.className = 'fok bad';
+    } finally {
+      btn.disabled = false; btn.classList.remove('sending'); btn.querySelector('span').textContent = 'Send message';
+    }
   });
   ['fn', 'fe', 'fm'].forEach((id) => $(id).addEventListener('input', () => { $('ferr').textContent = ''; }));
 
@@ -345,6 +369,10 @@
     document.addEventListener('mousemove', (e) => {
       const c = e.target.closest('.tilt');
       document.querySelectorAll('.tilt.tilting').forEach((x) => { if (x !== c) { x.style.transform = ''; x.classList.remove('tilting'); } });
+      const glow = e.target.closest('.card, .pub');
+      if (glow) { const g = glow.getBoundingClientRect(); glow.style.setProperty('--x', (e.clientX - g.left) + 'px'); glow.style.setProperty('--y', (e.clientY - g.top) + 'px'); }
+      const hero = e.target.closest('.hero');
+      if (hero) { const h = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - h.left) + 'px'); hero.style.setProperty('--my', (e.clientY - h.top) + 'px'); }
       if (!c) return;
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       c.classList.add('tilting');
@@ -370,7 +398,7 @@
     io.unobserve(el);
   }), { threshold: 0.12 });
   function observeAll() {
-    document.querySelectorAll('.view.on .reveal:not(.seen), .view.on .stagger:not(.seen), .view.on .tl:not(.seen), .view.on .gitem:not(.seen)').forEach((el) => io.observe(el));
+    document.querySelectorAll('.view.on .reveal:not(.seen), .view.on .stagger:not(.seen), .view.on .tl:not(.seen), .view.on .gitem:not(.seen), footer:not(.seen)').forEach((el) => io.observe(el));
   }
 
   /* =========================================================
@@ -407,24 +435,10 @@
   /* =========================================================
      HOME: name animation, typing, slideshow, background
      ========================================================= */
-  const nm = $('name');
+  const nm = document.querySelector('.name .bold');
   if (nm && !reduce) {
-    let i = 0;
-    [...nm.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((w) => {
-          if (!w) return;
-          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const word = document.createElement('span'); word.style.cssText = 'white-space:nowrap;display:inline-block';
-          [...w].forEach((ch) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.setAttribute('aria-hidden', 'true'); s.style.animationDelay = (0.045 * i++) + 's'; word.appendChild(s); });
-          frag.appendChild(word);
-        });
-        n.replaceWith(frag);
-      } else if (n.classList && n.classList.contains('gold')) {
-        n.classList.add('ch'); n.style.animationDelay = (0.045 * (i + 3)) + 's, 1.5s';
-      }
-    });
+    const word = nm.textContent; nm.textContent = '';
+    [...word].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.animationDelay = (0.07 * i) + 's'; nm.appendChild(s); });
   }
 
   const about = $('aboutText'), skip = $('skipType');
@@ -447,7 +461,7 @@
     const FX = ['fx-fade', 'fx-slide', 'fx-rise', 'fx-circle', 'fx-zoom'], MV = ['mv-in', 'mv-out', 'mv-left', 'mv-right'];
     const pick = (a, not) => { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === not); return x; };
     slider.insertAdjacentHTML('afterbegin', photos.map((p, i) => `<figure class="slide"><img src="${esc(p)}" alt="Muhammad Nadeem, photo ${i + 1}"${i ? ' loading="lazy"' : ''}></figure>`).join(''));
-    const slides = [...slider.querySelectorAll('.slide')], dots = $('dots'), bar = $('bar'), counter = $('counter'), play = $('play');
+    const slides = [...slider.querySelectorAll('.slide')], dots = $('dots'), bar = $('bar'), play = $('play');
     dots.innerHTML = slides.map((_, i) => `<button type="button" role="tab" aria-label="Photo ${i + 1}"></button>`).join('');
     const db = [...dots.children], DUR = 5500;
     let cur = -1, timer, playing = !reduce, hover = false, lastFx = '', lastMv = '';
@@ -460,7 +474,6 @@
       cur = n; lastFx = pick(FX, lastFx); lastMv = pick(MV, lastMv);
       slides[cur].className = `slide on ${reduce ? '' : lastFx + ' ' + lastMv}`;
       db.forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', i === cur); });
-      counter.textContent = `${cur + 1} / ${slides.length}`;
       restart();
     }
     function restart() {
