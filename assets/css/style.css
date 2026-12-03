@@ -686,3 +686,8 @@ footer .wrap{gap:8px}
 }
 p{max-width:none}
 .phead p{max-width:90ch}
+
+/* Name and the bar under it in #4A5C6A (light mode) */
+:root:not([data-theme="dark"]) .name .bold{color:#4A5C6A}
+:root:not([data-theme="dark"]) .underline{background:linear-gradient(90deg,#4A5C6A 0%,#4A5C6A 70%,rgba(74,92,106,0) 100%)}
+:root:not([data-theme="dark"]) .name .script{text-shadow:0 2px 0 #253745,0 4px 14px rgba(37,55,69,.45)}
