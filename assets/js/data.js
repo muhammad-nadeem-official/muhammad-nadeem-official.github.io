@@ -5,7 +5,7 @@
 window.CV = {
 
   /* ---------- Slideshow photos (shown in random order) ---------- */
-  photos: ['assets/img/slides/photo1.jpg', 'assets/img/slides/photo2.jpg', 'assets/img/slides/photo3.jpg', 'assets/img/slides/photo4.jpg'],
+  photos: ['assets/img/slides/photo1.jpg', 'assets/img/slides/photo2.jpg', 'assets/img/slides/photo3.jpg', 'assets/img/slides/photo4.jpg', 'assets/img/slides/photo5.jpg'],
 
   /* ---------- Gallery photos ---------- */
   /* Gallery photos: numbers of the files in assets/img/gallery (g01.jpg, g02.jpg ...).
