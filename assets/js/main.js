@@ -299,11 +299,14 @@
         <form class="card accent c4 form reveal" id="cform" novalidate>
           <h3 style="font:700 19px Plus Jakarta Sans;display:flex;gap:12px;align-items:center">${bub('send', 'c4')}Send a message</h3>
           <label>Your name<input id="fn" autocomplete="name" placeholder="Dr. Jane Smith"></label>
-          <label>Your email<input id="fe" type="email" autocomplete="email" placeholder="jane.smith@university.edu"></label>
+          <label>Subject<input id="fs" placeholder="Postdoctoral position / Research collaboration"></label>
           <label>Message<textarea id="fm" placeholder="I would like to discuss a postdoctoral position…"></textarea></label>
           <div class="err" id="ferr" role="alert"></div>
-          <input type="text" name="_honey" id="fh" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-          <button class="btn" type="submit" id="fsend">${icon('send')}<span>Send message</span></button>
+          <div class="sendrow">
+            <button class="btn" type="submit" id="fsend">${icon('google')}<span>Send via Gmail</span></button>
+            <button class="btn alt" type="button" id="fmail">${icon('mail')}<span>Other email app</span></button>
+          </div>
+          <p class="fnote">${icon('lock')}Your message is sent from your own email account, so I can reply to you directly.</p>
           <div class="fok" id="fok" role="status"></div>
         </form>
       </div>`) +
@@ -312,34 +315,35 @@
     section('refs', 'handshake', 'c6', 'References', `<div class="grid3 stagger">${CV.references.map((r, i) => `
       <div class="card accent tilt ${['c6', 'c5', 'c4'][i]}">${bub(['usergrad', 'userTie', 'landmark'][i], ['c6', 'c5', 'c4'][i])}<h3 style="font:700 17px Plus Jakarta Sans;margin:12px 0 2px">${esc(r.name)}</h3><div class="badge" style="margin:6px 0">${esc(r.title)}</div><div class="meta">${esc(r.org)}</div></div>`).join('')}</div>
       <p class="meta reveal" style="margin-top:14px">Contact details of referees are available on request.</p>`);
-  /* Contact form: delivered to Gmail through FormSubmit (formsubmit.co) */
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/nadeem72g@gmail.com';
-  $('cform').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const n = $('fn').value.trim(), m = $('fe').value.trim(), msg = $('fm').value.trim(), er = $('ferr'), ok = $('fok'), btn = $('fsend');
-    ok.textContent = ''; ok.className = 'fok';
-    if (!n) { er.textContent = 'Enter your name first.'; $('fn').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { er.textContent = 'Enter a valid email address.'; $('fe').focus(); return; }
-    if (msg.length < 5) { er.textContent = 'Write a short message.'; $('fm').focus(); return; }
-    if ($('fh').value) return;                       // spam bot filled the hidden field
+  /* Contact form: opens the visitor's own Gmail (or email app) with the message ready to send */
+  const MY_EMAIL = 'nadeem72g@gmail.com';
+  const draft = () => {
+    const n = $('fn').value.trim(), sub = $('fs').value.trim(), msg = $('fm').value.trim(), er = $('ferr');
+    $('fok').textContent = ''; $('fok').className = 'fok';
+    if (!n) { er.textContent = 'Enter your name first.'; $('fn').focus(); return null; }
+    if (msg.length < 5) { er.textContent = 'Write a short message.'; $('fm').focus(); return null; }
     er.textContent = '';
-    btn.disabled = true; btn.classList.add('sending'); btn.querySelector('span').textContent = 'Sending…';
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: n, email: m, message: msg, _replyto: m, _subject: `New message from your website — ${n}`, _template: 'table', _captcha: 'false' })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Send failed');
-      ok.textContent = 'Thank you! Your message has been sent.'; ok.className = 'fok good';
-      $('cform').reset();
-    } catch (err) {
-      ok.textContent = 'Sorry, the message could not be sent. Please email nadeem72g@gmail.com directly.'; ok.className = 'fok bad';
-    } finally {
-      btn.disabled = false; btn.classList.remove('sending'); btn.querySelector('span').textContent = 'Send message';
-    }
+    return {
+      subject: sub || `Message from ${n} via your website`,
+      body: `Dear Muhammad Nadeem,\n\n${msg}\n\nBest regards,\n${n}`
+    };
+  };
+  const opened = (where) => { const ok = $('fok'); ok.textContent = `${where} opened with your message. Press "Send" there to deliver it.`; ok.className = 'fok good'; };
+  $('cform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = draft(); if (!d) return;
+    const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MY_EMAIL) +
+      '&su=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body);
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;                     // pop-up blocked: open in the same tab
+    opened('Gmail');
   });
-  ['fn', 'fe', 'fm'].forEach((id) => $(id).addEventListener('input', () => { $('ferr').textContent = ''; }));
+  $('fmail').addEventListener('click', () => {
+    const d = draft(); if (!d) return;
+    location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body);
+    opened('Your email app');
+  });
+  ['fn', 'fs', 'fm'].forEach((id) => $(id).addEventListener('input', () => { $('ferr').textContent = ''; }));
 
   /* =========================================================
      SHARED INTERACTIONS

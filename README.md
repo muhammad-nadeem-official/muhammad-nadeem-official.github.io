@@ -11,7 +11,7 @@ Personal academic website of Muhammad Nadeem, Ph.D. researcher at the University
 | Slideshow photos | replace the files in `assets/img/slides/` (keep the same names) |
 | About me text, numbers row | `index.html` |
 
-Contact form: messages are delivered to nadeem72g@gmail.com through FormSubmit (formsubmit.co). The first message sends an activation email; click Activate once.
+Contact form: "Send via Gmail" opens the visitor's own Gmail with a message to nadeem72g@gmail.com already filled in; they press Send there. "Other email app" does the same with Outlook, Apple Mail, etc. No outside service or activation is needed. To change the address, edit MY_EMAIL in assets/js/main.js.
 
 Tips: every entry in `data.js` ends with a comma; keep file names in small letters; press Ctrl + F5 after an update to clear the browser cache.
 

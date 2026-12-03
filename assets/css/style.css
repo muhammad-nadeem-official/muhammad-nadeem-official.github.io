@@ -691,3 +691,13 @@ p{max-width:none}
 :root:not([data-theme="dark"]) .name .bold{color:#4A5C6A}
 :root:not([data-theme="dark"]) .underline{background:linear-gradient(90deg,#4A5C6A 0%,#4A5C6A 70%,rgba(74,92,106,0) 100%)}
 :root:not([data-theme="dark"]) .name .script{text-shadow:0 2px 0 #253745,0 4px 14px rgba(37,55,69,.45)}
+
+/* Contact form: Gmail + email-app buttons */
+.sendrow{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:4px}
+.sendrow .btn{width:100%;justify-content:center}
+.btn.alt{background:var(--surface);color:var(--navy);border:1.5px solid color-mix(in srgb,var(--c2) 45%,var(--line));box-shadow:none}
+.btn.alt:hover{background:color-mix(in srgb,var(--c2) 10%,var(--surface));color:var(--navy)}
+.btn.alt svg{color:var(--c2)}
+.fnote{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:0}
+.fnote svg{width:13px;height:13px;flex:none;color:var(--c6)}
+@media (max-width:560px){.sendrow{grid-template-columns:1fr}}
