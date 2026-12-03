@@ -227,7 +227,7 @@
           <div class="card accent c4" style="margin-bottom:20px"><h3 style="font:800 18px Manrope;display:flex;gap:12px;align-items:center;margin-bottom:12px">${bub('pen', 'c4')}Editorial board member</h3>
             <ul class="chips">${CV.editorial.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
           <div class="card accent c5"><h3 style="font:800 18px Manrope;display:flex;gap:12px;align-items:center;margin-bottom:16px">${bub('chart', 'c5')}Journals reviewed, by publisher</h3>
-            ${CV.reviewerJournals.map(([p, l], i) => `<div class="rbar ${['c5', 'c3', 'c6', 'c4'][i]}"><span>${esc(p)}</span><div class="trk"><div class="fill" data-w="${(l.length / maxR) * 100}"></div></div><b>${l.length}</b></div>`).join('')}
+            ${CV.reviewerJournals.map(([p, l], i) => `<div class="rbar ${['c5', 'c3', 'c6', 'c4'][i]}"><span>${esc(p)}</span><div class="trk"><div class="fill" data-w="${(l.length / maxR) * 100}"></div></div></div>`).join('')}
             <p class="meta" style="margin:10px 0 0">500+ journal and conference reviews completed.</p></div>
         </div>
         <div>

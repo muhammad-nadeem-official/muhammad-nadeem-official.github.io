@@ -81,7 +81,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0;
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#f0cd6b;font-weight:700;font-size:14px;padding:6px 14px;border:1px solid rgba(226,185,74,.4);border-radius:999px;background:rgba(226,185,74,.08)}
 .eyebrow .live{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:ping 1.8s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.name{font-size:clamp(42px,6vw,74px);font-weight:700;margin:16px 0 6px;color:#fff}
+.name{font-size:clamp(42px,6vw,74px);font-weight:700;margin:0 0 6px;color:#fff}
 .name .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(5deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
 .name .gold{display:inline-block;background:linear-gradient(90deg,#f0cd6b,#e2b94a 40%,#fff3c4 50%,#e2b94a 60%,#b8891d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear 1.5s infinite}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -347,7 +347,7 @@ a.chip:hover,button.chip:hover{border-color:var(--gold);color:var(--gold);transf
 .award:hover::before{transform:translateX(100%)}
 
 /* Reviewer bars */
-.rbar{display:grid;grid-template-columns:8em minmax(0,1fr) 2.4em;gap:12px;align-items:center;margin-bottom:12px;font-weight:700;font-size:14.5px}
+.rbar{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font-weight:700;font-size:14.5px}
 .rbar .trk{height:12px;border-radius:6px;background:var(--surface2);overflow:hidden}
 .rbar .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--k),color-mix(in srgb,var(--k) 55%,#fff));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .rbar b{text-align:right;font-family:"Playfair Display",serif;font-size:18px;color:var(--k)}
