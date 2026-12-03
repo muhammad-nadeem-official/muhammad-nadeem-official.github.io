@@ -8,7 +8,10 @@ window.CV = {
   photos: ['assets/img/slides/photo1.jpg', 'assets/img/slides/photo2.jpg', 'assets/img/slides/photo3.jpg', 'assets/img/slides/photo4.jpg'],
 
   /* ---------- Gallery photos ---------- */
-  gallery: Array.from({ length: 23 }, (_, i) => `assets/img/gallery/g${String(i + 1).padStart(2, '0')}.jpg`),
+  /* Gallery photos: numbers of the files in assets/img/gallery (g01.jpg, g02.jpg ...).
+     To add a photo: put gNN.jpg in that folder and add NN here. To remove one: delete its number. */
+  gallery: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37]
+    .map((n) => `assets/img/gallery/g${String(n).padStart(2, '0')}.jpg`),
 
   /* ---------- Research interests (home + research page) ---------- */
   interests: [

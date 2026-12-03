@@ -7,7 +7,7 @@ Personal academic website of Muhammad Nadeem, Ph.D. researcher at the University
 | What to change | Where |
 |---|---|
 | Papers, awards, talks, courses, skills, memberships, references | `assets/js/data.js` |
-| Gallery photos | add the photo to `assets/img/gallery/` (e.g. `g24.jpg`) and raise the number in `length: 23` in `data.js` |
+| Gallery photos | add the photo to `assets/img/gallery/` (e.g. `g38.jpg`, max 1500 px wide, JPEG) and add its number to the `gallery: [...]` list in `data.js`; to remove a photo, delete its number from that list and delete the file |
 | Slideshow photos | replace the files in `assets/img/slides/` (keep the same names) |
 | About me text, numbers row | `index.html` |
 
