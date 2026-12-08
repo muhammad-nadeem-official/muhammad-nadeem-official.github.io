@@ -768,3 +768,6 @@ p{max-width:none}
 .abl.anim li::before{transform:scaleY(0)}
 .abl.play li::before{animation:abLine .45s ease-out calc(var(--i) * .6s + .35s) forwards}
 @keyframes abLine{to{transform:scaleY(1)}}
+
+/* Footer text on phones: wrap in two tidy lines and keep clear of the back-to-top button */
+@media(max-width:700px){footer .copy{padding:0 64px 0 0;font-size:12.5px;line-height:1.5;text-wrap:balance}}
