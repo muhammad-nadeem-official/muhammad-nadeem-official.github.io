@@ -186,8 +186,7 @@ window.CV = {
     { icon: 'award2', title: 'Best Research Award (Third Prize)', org: 'IAS Fourth International Conference, USTB', when: 'Oct 2026', tier: 'bronze' },
     { icon: 'gears', title: 'Project Exhibition', org: 'International Student Science & Technology Innovation Achievement Exhibition, USTB', when: 'Oct 2026', tier: 'blue' },
     { icon: 'trophy', title: 'Best Research Award (First Prize)', org: 'IAS Third International Conference, USTB', when: 'December 2025', tier: 'gold' },
-    { icon: 'star', title: 'Research Award (Second Prize), Outstanding International Students', org: 'USTB', when: 'Session: 2025 – 2026', tier: 'silver' },
-    { icon: 'medal', title: 'Research Award (Second Prize), Outstanding International Students', org: 'USTB', when: 'Session: 2024 – 2025', tier: 'silver' },
+    { icon: 'medal', title: 'Research Award (Second Prize), Outstanding International Students', org: 'USTB · Two-time recipient', when: '2025 – 2026 and 2024 – 2025', tier: 'silver' },
     { icon: 'cap', title: 'Chinese Government Scholarship (CSC)', org: 'Full Ph.D. funding, USTB', when: '2023 – 2027', tier: 'gold' },
     { icon: 'certificate', title: 'University Scholarship', org: 'B.S. Computer Science, Preston University', when: '2014 – 2018', tier: 'blue' }
   ],
