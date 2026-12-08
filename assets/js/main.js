@@ -106,7 +106,7 @@
     ...CV.talks.map((t) => [t.when, t.icon || 'mic', `${t.role}: ${t.title}`, t.place]),
     ...CV.awards.slice(5).map((a) => [a.when, a.icon || 'cap', a.title, a.org])
   ];
-  const order = [0, 1, 5, 2, 3, 4, 6, 7, 8, 9, 10];   // keeps the list newest first
+  const order = [0, 5, 1, 2, 3, 4, 6, 7, 8, 9, 10];   // keeps the list newest first
   const hlItems = order.map((i) => HL[i]).filter(Boolean);
   const SHOWN = 6;
   $('highlights').innerHTML = hlItems.map(([d, ic, t, o], i) => `
