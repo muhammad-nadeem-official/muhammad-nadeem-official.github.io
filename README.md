@@ -2,6 +2,8 @@
 
 Personal academic website of Muhammad Nadeem, Ph.D. researcher at the University of Science and Technology Beijing (USTB).
 
+> **Copyright notice:** all content here (text, data, photos, design and code) is © 2026 Muhammad Nadeem, all rights reserved. Copying, reusing or republishing any of it without written permission is not allowed and may lead to strict action. See [LICENSE](LICENSE).
+
 ## How to update the website
 
 | What to change | Where |
