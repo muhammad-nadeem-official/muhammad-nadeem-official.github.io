@@ -182,7 +182,7 @@ window.CV = {
 
   /* ---------- Honors and awards ---------- */
   awards: [
-    { icon: 'crown', title: 'Outstanding Academic Research Achievement College Award', org: 'USTB', when: 'Nov 2026', tier: 'gold' },
+    { icon: 'crown', title: 'Outstanding Academic Research Achievement College Award', org: 'College Top Ten Research Award, USTB', when: 'Session 2025 – 2026', tier: 'gold' },
     { icon: 'award2', title: 'Best Research Award (Third Prize)', org: 'IAS Fourth International Conference, USTB', when: 'Oct 2026', tier: 'bronze' },
     { icon: 'gears', title: 'Project Exhibition', org: 'International Student Science & Technology Innovation Achievement Exhibition, USTB', when: 'Oct 2026', tier: 'blue' },
     { icon: 'trophy', title: 'Best Research Award (First Prize)', org: 'IAS Third International Conference, USTB', when: 'December 2025', tier: 'gold' },
