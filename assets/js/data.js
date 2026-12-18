@@ -91,6 +91,7 @@ window.CV = {
      IF    = 2025 Journal Impact Factor (JCR released 2026), only where checked
      sel   = shown on the home page                                                       */
   journals: {
+    'Information Fusion': { url: 'https://www.sciencedirect.com/journal/information-fusion' },
     'Computer Science Review': { url: 'https://www.sciencedirect.com/journal/computer-science-review', IF: '17.5' },
     'Knowledge-Based Systems': { url: 'https://www.sciencedirect.com/journal/knowledge-based-systems', IF: '8.0' },
     'Expert Systems with Applications': { url: 'https://www.sciencedirect.com/journal/expert-systems-with-applications', IF: '9.4' },
@@ -102,6 +103,7 @@ window.CV = {
     'Research Reports on Computer Science': { url: 'https://ojs.wiserpub.com/index.php/RRCS' }
   },
   published: [
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Multi-level fusion strategies for detecting and mitigating hidden reliability failure patterns in large language models', j: 'Information Fusion' },
     { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Breaking the classification bubble: Rethinking cyberbullying detection and detoxification as knowledge-guided reasoning systems', j: 'Computer Science Review', d: '101009', doi: '10.1016/j.cosrev.2026.101009', sel: true },
     { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'RaSA-BoDX: A meta-cognitive reasoning framework for cyberbullying language detection and mitigation using multi-agent systems', j: 'Knowledge-Based Systems', d: '115639', doi: '10.1016/j.knosys.2026.115639', sel: true },
     { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Protecting social networks against dual-vector attacks using Swarm OpenAI, large language models, swarm intelligence, and transformers', j: 'Expert Systems with Applications', d: '278, 127307', doi: '10.1016/j.eswa.2025.127307', sel: true },
@@ -137,7 +139,6 @@ window.CV = {
     { a: 'Nadeem, M., & Chen, H.', status: 'Under Review', t: 'Hidden Breakdowns in Large Language Models: Tracing Cross-Pipeline Error Propagation from Context to Response', j: 'Engineering Applications of Artificial Intelligence', p: 'Elsevier' },
     { a: 'Nadeem, M., & Chen, H.', status: 'Under Revision', t: 'An Autonomous Multi-Agent Meta-Reasoning Framework for AI Bubble Bursting and Cyberbullying Detection', j: 'Engineering Applications of Artificial Intelligence', p: 'Elsevier' },
     { a: 'Nadeem, M., & Chen, H.', status: 'Under Revision', t: 'A Systematic Survey of Context Reasoning and Response Failure Challenges in Large Language Models', j: 'ACM Computing Surveys', p: 'ACM' },
-    { a: 'Nadeem, M., & Chen, H.', status: 'Under Revision', t: 'Multi-Level Fusion Strategies for Detecting and Mitigating Hidden Reliability Failure Patterns in Large Language Models', j: 'Information Fusion', p: 'Elsevier' },
     { a: 'Nadeem, M., & Chen, H.', status: 'Under Review', t: 'Reasoning Loops and Adversarial Prompts in Large Language Models: A Systematic Survey Toward Prompt Decomposition and Detoxification', j: 'Knowledge-Based Systems', p: 'Elsevier' }
   ],
   inPreparation: [
