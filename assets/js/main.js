@@ -99,7 +99,7 @@
         </div>` : ''}
       </div></article>`;
   }
-  $('selPubs').innerHTML = ALLPUBS.filter((p) => p.sel).map((p, i) => pubCard(p, i + 1, { badge: `<span class="badge solid">${icon('star')}Selected</span>` })).join('');
+  $('selPubs').innerHTML = ALLPUBS.filter((p) => p.sel).sort((a, b) => a.sel - b.sel).map((p, i) => pubCard(p, i + 1, { badge: `<span class="badge solid">${icon('star')}Selected</span>` })).join('');
 
   const HL = [
     ...CV.awards.slice(0, 5).map((a) => [a.when, a.icon || 'trophy', a.title, a.org]),

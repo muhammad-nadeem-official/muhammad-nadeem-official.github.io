@@ -89,7 +89,7 @@ window.CV = {
   /* ---------- Publications ----------
      doi   = official link (checked in OpenAlex / Crossref); papers without a DOI get a Google Scholar search link
      IF    = 2025 Journal Impact Factor (JCR released 2026), only where checked
-     sel   = shown on the home page                                                       */
+     sel   = shown on the home page (1 = first; the number sets the order)                                                      */
   journals: {
     'Information Fusion': { url: 'https://www.sciencedirect.com/journal/information-fusion' },
     'Computer Science Review': { url: 'https://www.sciencedirect.com/journal/computer-science-review', IF: '17.5' },
@@ -103,11 +103,11 @@ window.CV = {
     'Research Reports on Computer Science': { url: 'https://ojs.wiserpub.com/index.php/RRCS' }
   },
   published: [
-    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Multi-level fusion strategies for detecting and mitigating hidden reliability failure patterns in large language models', j: 'Information Fusion' },
-    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Breaking the classification bubble: Rethinking cyberbullying detection and detoxification as knowledge-guided reasoning systems', j: 'Computer Science Review', d: '101009', doi: '10.1016/j.cosrev.2026.101009', sel: true },
-    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'RaSA-BoDX: A meta-cognitive reasoning framework for cyberbullying language detection and mitigation using multi-agent systems', j: 'Knowledge-Based Systems', d: '115639', doi: '10.1016/j.knosys.2026.115639', sel: true },
-    { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Protecting social networks against dual-vector attacks using Swarm OpenAI, large language models, swarm intelligence, and transformers', j: 'Expert Systems with Applications', d: '278, 127307', doi: '10.1016/j.eswa.2025.127307', sel: true },
-    { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Advancing social network security with Magteon-Turing L3TM: A multi-layered defense system against cyber threats', j: 'Computer Networks', d: '267, 111375', doi: '10.1016/j.comnet.2025.111375', sel: true },
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Multi-level fusion strategies for detecting and mitigating hidden reliability failure patterns in large language models', j: 'Information Fusion', sel: 1 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Breaking the classification bubble: Rethinking cyberbullying detection and detoxification as knowledge-guided reasoning systems', j: 'Computer Science Review', d: '101009', doi: '10.1016/j.cosrev.2026.101009', sel: 2 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'RaSA-BoDX: A meta-cognitive reasoning framework for cyberbullying language detection and mitigation using multi-agent systems', j: 'Knowledge-Based Systems', d: '115639', doi: '10.1016/j.knosys.2026.115639', sel: 4 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Protecting social networks against dual-vector attacks using Swarm OpenAI, large language models, swarm intelligence, and transformers', j: 'Expert Systems with Applications', d: '278, 127307', doi: '10.1016/j.eswa.2025.127307', sel: 3 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Advancing social network security with Magteon-Turing L3TM: A multi-layered defense system against cyber threats', j: 'Computer Networks', d: '267, 111375', doi: '10.1016/j.comnet.2025.111375' },
     { a: 'Zahra, S. W., Nadeem, M., Arshad, A., Riaz, S., Ahmed, W., Abu Bakr, M., & Alabrah, A.', y: 2024, t: 'Emergence of novel WEDEx-Kerberotic cryptographic framework to strengthen the cloud data security against malicious attacks', j: 'Symmetry', d: '16(5), 605', doi: '10.3390/sym16050605' },
     { a: 'Zahra, S. W., Nadeem, M., Arshad, A., Riaz, S., Bakr, M. A., Dutta, A. K., … & Almotairi, S.', y: 2024, t: 'An innovative approach using TKN-cryptology for identifying the replay assault', j: 'Computers, Materials & Continua', d: '78(1), 589–616', doi: '10.32604/cmc.2023.042386' },
     { a: 'Ahmad, W., Iqbal, N., & Nadeem, M.', y: 2024, t: 'Machine learning based cardiovascular disease detection using least absolute shrinkage and selection operator method', j: 'The Sciencetech', d: '5(4), 86–101' },
