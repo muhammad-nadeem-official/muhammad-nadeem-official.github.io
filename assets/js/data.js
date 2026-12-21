@@ -91,7 +91,7 @@ window.CV = {
      IF    = 2025 Journal Impact Factor (JCR released 2026), only where checked
      sel   = shown on the home page (1 = first; the number sets the order)                                                      */
   journals: {
-    'Information Fusion': { url: 'https://www.sciencedirect.com/journal/information-fusion' },
+    'Information Fusion': { url: 'https://www.sciencedirect.com/journal/information-fusion', IF: '17.4' },
     'Computer Science Review': { url: 'https://www.sciencedirect.com/journal/computer-science-review', IF: '17.5' },
     'Knowledge-Based Systems': { url: 'https://www.sciencedirect.com/journal/knowledge-based-systems', IF: '8.0' },
     'Expert Systems with Applications': { url: 'https://www.sciencedirect.com/journal/expert-systems-with-applications', IF: '9.4' },
@@ -103,8 +103,8 @@ window.CV = {
     'Research Reports on Computer Science': { url: 'https://ojs.wiserpub.com/index.php/RRCS' }
   },
   published: [
-    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Multi-level fusion strategies for detecting and mitigating hidden reliability failure patterns in large language models', j: 'Information Fusion', sel: 1 },
-    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Breaking the classification bubble: Rethinking cyberbullying detection and detoxification as knowledge-guided reasoning systems', j: 'Computer Science Review', d: '101009', doi: '10.1016/j.cosrev.2026.101009', sel: 2 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Multi-level fusion strategies for detecting and mitigating hidden reliability failure patterns in large language models', j: 'Information Fusion', d: '105065', doi: '10.1016/j.inffus.2026.105065', sel: 2 },
+    { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'Breaking the classification bubble: Rethinking cyberbullying detection and detoxification as knowledge-guided reasoning systems', j: 'Computer Science Review', d: '101009', doi: '10.1016/j.cosrev.2026.101009', sel: 1 },
     { a: 'Nadeem, M., & Chen, H.', y: 2026, t: 'RaSA-BoDX: A meta-cognitive reasoning framework for cyberbullying language detection and mitigation using multi-agent systems', j: 'Knowledge-Based Systems', d: '115639', doi: '10.1016/j.knosys.2026.115639', sel: 4 },
     { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Protecting social networks against dual-vector attacks using Swarm OpenAI, large language models, swarm intelligence, and transformers', j: 'Expert Systems with Applications', d: '278, 127307', doi: '10.1016/j.eswa.2025.127307', sel: 3 },
     { a: 'Nadeem, M., & Chen, H.', y: 2025, t: 'Advancing social network security with Magteon-Turing L3TM: A multi-layered defense system against cyber threats', j: 'Computer Networks', d: '267, 111375', doi: '10.1016/j.comnet.2025.111375' },
