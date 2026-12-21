@@ -165,7 +165,7 @@ window.CV = {
     ['IEEE', ['IEEE Access', 'IEEE Network Magazine']],
     ['Elsevier', ['Journal of Network and Computer Applications', 'Knowledge-Based Systems', 'Expert Systems with Applications', 'Transportation Research Interdisciplinary Perspectives', 'Computers and Electrical Engineering']],
     ['Springer', ['The Journal of Supercomputing', 'Cluster Computing', 'Peer-to-Peer Networking and Applications', 'Knowledge and Information Systems', 'Discover Computing', 'Cybernetics and Systems Analysis', 'Signal, Image and Video Processing', 'Journal of Cloud Computing', 'Scientific Reports', 'Journal of Computer Virology and Hacking Techniques', 'International Journal of Information Security']],
-    ['Other indexed', ['Computers, Materials & Continua (Tech Science Press)', 'Iraqi Journal for Computer Science and Mathematics', 'Journal of Autonomous Intelligence']]
+    ['Other indexed', ['Computers, Materials & Continua (Tech Science Press)', 'Intelligent Automation & Soft Computing (Tech Science Press)', 'Iraqi Journal for Computer Science and Mathematics', 'Journal of Autonomous Intelligence']]
   ],
   reviewerConferences: [
     'IEEE International Conference on Artificial Intelligence in Engineering and Technology (2025)',
